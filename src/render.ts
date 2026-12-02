@@ -1,6 +1,9 @@
 import { type Room } from "./state.ts";
 
-export function renderRooms(rooms: Room[], roomsContainer: HTMLDivElement) {
+export function renderRooms(rooms: Room[], roomsContainer: HTMLDivElement | null) {
+    if (!roomsContainer)
+        return;
+
     rooms.forEach(room => {
         const newRoom: HTMLDivElement = document.createElement("div");
         newRoom.classList.add("room");
