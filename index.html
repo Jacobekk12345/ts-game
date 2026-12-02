@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ts-game</title>
+  </head>
+  <body>
+    <div class="container">
+        <div class="info">
+            Energia: <span id="energia"></span><br>
+            Karta: <span id="karta"></span><br>
+            Bezpiecznik: <span id="bezpiecznik"></span><br>
+            Zasilanie: <span id="zasilanie"></span>
+        </div>
+        <div class="pokoje">
+
+        </div>
+        <div class="kontrolki">
+            <div class="rzad1">
+                <button id="leftBtn">Lewo</button>
+                <button id="rightBtn">Prawo</button>
+            </div>
+            <button id="actionBtn"></button>
+            <button id="restartBtn">Restart</button>
+        </div>
+
+        <p id="finish"></p>
+    </div>
+    <script type="module" src="/src/app.ts"></script>
+  </body>
+</html>
