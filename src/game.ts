@@ -1,5 +1,5 @@
 import { startingRooms, defaultState, type State, type Room } from "./state.ts";
-import { renderRooms } from "./render.ts";
+import { renderRooms, updateInfo } from "./render.ts";
 
 export type Direction = "left" | "right";
 
@@ -17,6 +17,7 @@ export class Game {
     start(): void {
         this.rooms = startingRooms();
         this.state = defaultState();
+        updateInfo(this.state);
     }
 
     move(direction: Direction): void {
@@ -27,7 +28,4 @@ export class Game {
 
     }
 
-    update(): void {
-
-    }
 }
