@@ -1,5 +1,5 @@
 import { type Room, type State } from "./state.ts";
-import { energyLabel, cardLabel, fuseLabel, powerLabel, actionBtn, getRooms } from "./dom.ts";
+import { energyLabel, cardLabel, fuseLabel, powerLabel, actionBtn, getRooms, finishLabel } from "./dom.ts";
 
 export function renderRooms(rooms: Room[], roomsContainer: HTMLDivElement) {
     if (!roomsContainer) {
@@ -15,7 +15,7 @@ export function renderRooms(rooms: Room[], roomsContainer: HTMLDivElement) {
     });
 }
 
-export function updateInfo(state: State): void {
+export function updateInfo(state: State, rooms: Room[]): void {
     // info update
     energyLabel.textContent = String(state.energy);
     cardLabel.textContent = state.card ? "tak" : "nie";
@@ -29,6 +29,25 @@ export function updateInfo(state: State): void {
         if (roomElement.id == `room${state.room}`)
             roomElement.classList.add("current");
     });
+
+    // action button update
+    actionBtn.textContent = rooms[state.room - 1].help;
+
+    // feedback    
+    finishLabel.textContent = "";
+    finishLabel.classList.remove("--fg-red");
+    finishLabel.classList.remove("--fg-green");
+
+    if (state.gameState != "playing") {
+        if (state.gameState == "defeat"){
+            finishLabel.classList.add("--fg-red");
+            finishLabel.textContent = "PRZEGRANA"
+        } 
+        else if (state.gameState == "win") {
+            finishLabel.classList.add("--fg-green");
+            finishLabel.textContent = "WYGRANA";
+        }    
+    }
 }
 
 export function actionVerification(state: State):void {

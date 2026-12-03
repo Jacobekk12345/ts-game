@@ -10,6 +10,8 @@ export const cardLabel = document.getElementById("card") as HTMLSpanElement;
 export const fuseLabel = document.getElementById("fuse") as HTMLSpanElement;
 export const powerLabel = document.getElementById("power") as HTMLSpanElement;
 
+export const finishLabel = document.getElementById("finish") as HTMLParagraphElement;
+
 export function getRooms(): NodeListOf<HTMLDivElement> {
     return document.querySelectorAll(".room");
 }

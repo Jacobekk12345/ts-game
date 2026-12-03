@@ -21,7 +21,7 @@ export class Game {
         rightBtn.disabled = false;
         actionBtn.disabled = false;
 
-        updateInfo(this.state);
+        updateInfo(this.state, this.rooms);
     }
 
     private finishGame(): void {
@@ -32,15 +32,17 @@ export class Game {
 
     private spendEnergy(): void {
         this.state.energy -= 1;
-        
-        if (this.state.energy == 0) {
+
+        actionVerification(this.state);
+
+        if (this.state.energy == 0 || this.state.gameState == "win") {
             if (this.state.gameState != "win")
                 this.state.gameState = "defeat";
 
             this.finishGame();
         }
-
-        updateInfo(this.state);
+        
+        updateInfo(this.state, this.rooms);
     }
 
     move(direction: Direction): void {
@@ -60,7 +62,6 @@ export class Game {
                 rightBtn.disabled = true;
             }
         }
-        actionVerification(this.state);
         this.spendEnergy();
     }
 
@@ -84,7 +85,6 @@ export class Game {
             // Wyjscie
             case 4: {
                 this.state.gameState = "win";
-                this.finishGame();
                 break;
             }
         }
