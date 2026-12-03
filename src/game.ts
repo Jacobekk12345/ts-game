@@ -1,5 +1,5 @@
 import { startingRooms, defaultState, type State, type Room } from "./state.ts";
-import { renderRooms, updateInfo } from "./render.ts";
+import { renderRooms, updateInfo, actionVerification } from "./render.ts";
 import { roomsContainer, leftBtn, rightBtn, actionBtn } from "./dom.ts";
 
 export type Direction = "left" | "right";
@@ -34,7 +34,9 @@ export class Game {
         this.state.energy -= 1;
         
         if (this.state.energy == 0) {
-            this.state.gameState = "defeat";
+            if (this.state.gameState != "win")
+                this.state.gameState = "defeat";
+
             this.finishGame();
         }
 
@@ -58,11 +60,35 @@ export class Game {
                 rightBtn.disabled = true;
             }
         }
+        actionVerification(this.state);
         this.spendEnergy();
     }
 
     action(): void {
-
+        switch(this.state.room) {
+            // Recepcja
+            case 1: {
+                this.state.card = true;
+                break;
+            }
+            // Magazyn
+            case 2: {
+                this.state.fuse = true;
+                break;
+            }
+            // Serwerownia
+            case 3: {
+                this.state.power = true;
+                break;
+            }
+            // Wyjscie
+            case 4: {
+                this.state.gameState = "win";
+                this.finishGame();
+                break;
+            }
+        }
+        this.spendEnergy();
     }
 
 }
