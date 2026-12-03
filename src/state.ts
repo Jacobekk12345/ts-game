@@ -1,4 +1,4 @@
-const MAX_ENERGY: number = 10;
+export const MAX_ENERGY: number = 10;
 
 export type GameState = "playing" | "defeat" | "win";
 
