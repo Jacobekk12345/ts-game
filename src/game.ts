@@ -1,9 +1,8 @@
 import { startingRooms, defaultState, type State, type Room } from "./state.ts";
 import { renderRooms, updateInfo } from "./render.ts";
+import { roomsContainer } from "./dom.ts";
 
 export type Direction = "left" | "right";
-
-const roomsContainer = document.getElementById("roomsContainer") as HTMLDivElement | null;
 
 export class Game {
     private rooms!: Room[];
@@ -21,7 +20,20 @@ export class Game {
     }
 
     move(direction: Direction): void {
-        console.log(direction);
+        if (direction == "left") {
+            this.state.room -= 1;
+            if (this.state.room == 1) {
+
+            }
+        }
+        else if (direction == "right") {
+            this.state.room += 1;
+            if (this.state.room == this.rooms.length) {
+
+            }
+        }
+
+        updateInfo(this.state);
     }
 
     action(): void {

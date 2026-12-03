@@ -1,9 +1,5 @@
 import { type Room, type State } from "./state.ts";
-
-const energyLabel = document.getElementById("energy") as HTMLSpanElement | null;
-const cardLabel = document.getElementById("card") as HTMLSpanElement | null;
-const fuseLabel = document.getElementById("fuse") as HTMLSpanElement | null;
-const powerLabel = document.getElementById("power") as HTMLSpanElement | null;
+import { energyLabel, cardLabel, fuseLabel, powerLabel } from "./dom.ts";
 
 export function renderRooms(rooms: Room[], roomsContainer: HTMLDivElement | null) {
     if (!roomsContainer)

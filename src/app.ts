@@ -1,10 +1,6 @@
 import './style.css'
 import { Game } from './game.ts';
-
-const leftBtn = document.getElementById("leftBtn") as HTMLButtonElement | null;
-const rightBtn = document.getElementById("rightBtn") as HTMLButtonElement | null;
-const actionBtn = document.getElementById("actionBtn") as HTMLButtonElement | null;
-const restartBtn = document.getElementById("restartBtn") as HTMLButtonElement | null;
+import { leftBtn, rightBtn, actionBtn, restartBtn } from './dom.ts';
 
 const game: Game = new Game();
 game.start();
