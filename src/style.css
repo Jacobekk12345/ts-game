@@ -18,7 +18,6 @@ body {
     justify-content: center;
     align-items: end;
     width: 100%;
-    height: 30%;
     gap: 1rem;
 }
 .controls {
@@ -57,4 +56,9 @@ body {
 #finish {
     text-align: center;
     font-size: 4rem;
+}
+.info {
+    text-align: center;
+    height: 25%;
+    padding-top: 2rem;
 }
