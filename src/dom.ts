@@ -1,4 +1,4 @@
-export const roomsContainer = document.getElementById("roomsContainer") as HTMLDivElement;
+export const roomsContainer = document.querySelector(".roomsContainer") as HTMLDivElement;
 
 export const leftBtn = document.getElementById("leftBtn") as HTMLButtonElement;
 export const rightBtn = document.getElementById("rightBtn") as HTMLButtonElement;

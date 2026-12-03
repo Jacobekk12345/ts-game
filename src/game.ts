@@ -17,7 +17,7 @@ export class Game {
         this.rooms = startingRooms();
         this.state = defaultState();
 
-        leftBtn.disabled = false;
+        leftBtn.disabled = true;
         rightBtn.disabled = false;
         actionBtn.disabled = false;
 

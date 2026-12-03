@@ -1,16 +1,16 @@
 import { type Room, type State } from "./state.ts";
 import { energyLabel, cardLabel, fuseLabel, powerLabel, actionBtn } from "./dom.ts";
 
-export function renderRooms(rooms: Room[], roomsContainer: HTMLDivElement | null) {
-    if (!roomsContainer)
+export function renderRooms(rooms: Room[], roomsContainer: HTMLDivElement) {
+    if (!roomsContainer) {
         return;
+    }
 
     rooms.forEach(room => {
         const newRoom: HTMLDivElement = document.createElement("div");
         newRoom.classList.add("room");
         newRoom.id = `room${room.id}`;
         newRoom.textContent = room.name;
-
         roomsContainer.appendChild(newRoom);
     });
 }
