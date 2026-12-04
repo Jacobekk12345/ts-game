@@ -63,31 +63,31 @@ export class Game {
     }
 
     action(): void {
-        
-        switch(this.state.room) {
-            // Recepcja
-            case 0: {
-                this.state.card = true;
-                break;
+        if (!actionBtn.disabled) {
+            switch(this.state.room) {
+                // Recepcja
+                case 0: {
+                    this.state.card = true;
+                    break;
+                }
+                // Magazyn
+                case 1: {
+                    this.state.fuse = true;
+                    break;
+                }
+                // Serwerownia
+                case 2: {
+                    this.state.power = true;
+                    break;
+                }
+                // Wyjscie
+                case 3: {
+                    this.state.gameState = "win";
+                    break;
+                }
             }
-            // Magazyn
-            case 1: {
-                this.state.fuse = true;
-                break;
-            }
-            // Serwerownia
-            case 2: {
-                this.state.power = true;
-                break;
-            }
-            // Wyjscie
-            case 3: {
-                this.state.gameState = "win";
-                break;
-            }
-        }
-
         this.spendEnergy();
+        }
     }
 
 }

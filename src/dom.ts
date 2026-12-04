@@ -17,7 +17,7 @@ export const cardLabel = getElement<HTMLSpanElement>("#card");
 export const fuseLabel = getElement<HTMLSpanElement>("#fuse");
 export const powerLabel = getElement<HTMLSpanElement>("#power");
 
-export const finishLabel = getElement<HTMLParagraphElement>("#finish");;
+export const finishLabel = getElement<HTMLParagraphElement>("#finish");
 
 export function getRooms(): NodeListOf<HTMLDivElement> {
     return document.querySelectorAll<HTMLDivElement>(".room");
