@@ -1,4 +1,4 @@
-const MAX_ENERGY: number = 10;
+export const MAX_ENERGY: number = 10;
 
 export type GameState = "playing" | "defeat" | "win";
 
@@ -19,7 +19,7 @@ export type Room = {
 
 export function defaultState(): State {
     return {
-        room: 1,
+        room: 1,    
         energy: MAX_ENERGY,
         card: false,
         fuse: false,

@@ -9,12 +9,11 @@ export class Game {
     private state!: State;
 
     constructor() {
-        this.start();
+        this.rooms = startingRooms();
         renderRooms(this.rooms, roomsContainer);
     }
 
     start(): void {
-        this.rooms = startingRooms();
         this.state = defaultState();
 
         leftBtn.disabled = true;
