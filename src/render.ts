@@ -1,4 +1,4 @@
-import { type Room, type State } from "./state.ts";
+import { type Room, type State, MAX_ENERGY } from "./state.ts";
 import { energyLabel, cardLabel, fuseLabel, powerLabel, actionBtn, getRooms, finishLabel } from "./dom.ts";
 
 export function renderRooms(rooms: Room[], roomsContainer: HTMLDivElement) {
@@ -17,10 +17,10 @@ export function renderRooms(rooms: Room[], roomsContainer: HTMLDivElement) {
 
 export function updateInfo(state: State, rooms: Room[]): void {
     // info update
-    energyLabel.textContent = String(state.energy);
-    cardLabel.textContent = state.card ? "tak" : "nie";
-    fuseLabel.textContent = state.fuse ? "tak" : "nie";
-    powerLabel.textContent = state.power ? "tak" : "nie";
+    energyLabel.textContent = `${state.energy}/${MAX_ENERGY}`;
+    cardLabel.textContent = state.card ? "✅" : "❌";
+    fuseLabel.textContent = state.fuse ? "✅" : "❌";
+    powerLabel.textContent = state.power ? "✅" : "❌";
 
     // room update
     getRooms().forEach(roomElement => {
