@@ -8,31 +8,29 @@ export type State = {
     card: boolean,
     fuse: boolean,
     power: boolean,
-    gameState: GameState
+    gameState: GameState,
 }
 
 export type Room = {
-    id: number,
     name: string,
-    help: string
+    help: string,
 }
 
 export function defaultState(): State {
     return {
-        room: 1,
+        room: 0,
         energy: MAX_ENERGY,
         card: false,
         fuse: false,
         power: false,
         gameState: "playing",
+        items: [],
     }
 }
 
-export function startingRooms(): Room[] {
-    return [
-        {id: 1, name: "Recepcja", help: "Podnies karte"},
-        {id: 2, name: "Magazyn", help: "Wlacz bezpiecznik"},
-        {id: 3, name: "Serwerownia", help: "Napraw zasilanie"},
-        {id: 4, name: "Wyjscie", help: "Wyjdz"}
-    ]
-}
+export const ROOMS: readonly Room[] = [
+    {name: "Recepcja", help: "Podnies karte"},
+    {name: "Magazyn", help: "Wlacz bezpiecznik"},
+    {name: "Serwerownia", help: "Napraw zasilanie"},
+    {name: "Wyjscie", help: "Wyjdz"}
+]

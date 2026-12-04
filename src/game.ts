@@ -1,4 +1,4 @@
-import { startingRooms, defaultState, type State, type Room } from "./state.ts";
+import { ROOMS, defaultState, type State, type Room } from "./state.ts";
 import { renderRooms, updateInfo, actionVerification } from "./render.ts";
 import { roomsContainer, leftBtn, rightBtn, actionBtn } from "./dom.ts";
 
@@ -9,8 +9,7 @@ export class Game {
     private state!: State;
 
     constructor() {
-        this.rooms = startingRooms();
-        renderRooms(this.rooms, roomsContainer);
+        renderRooms(ROOMS, roomsContainer);
     }
 
     start(): void {
@@ -20,7 +19,7 @@ export class Game {
         rightBtn.disabled = false;
         actionBtn.disabled = false;
 
-        updateInfo(this.state, this.rooms);
+        updateInfo(this.state, ROOMS);
     }
 
     private finishGame(): void {
@@ -41,7 +40,7 @@ export class Game {
             this.finishGame();
         }
         
-        updateInfo(this.state, this.rooms);
+        updateInfo(this.state, ROOMS);
     }
 
     move(direction: Direction): void {
@@ -49,7 +48,7 @@ export class Game {
             rightBtn.disabled = false;
 
             this.state.room -= 1;
-            if (this.state.room == 1) {
+            if (this.state.room == 0) {
                 leftBtn.disabled = true;
             }
         }
@@ -57,7 +56,7 @@ export class Game {
             leftBtn.disabled = false;
             
             this.state.room += 1;
-            if (this.state.room == this.rooms.length) {
+            if (this.state.room == ROOMS.length - 1) {
                 rightBtn.disabled = true;
             }
         }
@@ -65,28 +64,30 @@ export class Game {
     }
 
     action(): void {
+        
         switch(this.state.room) {
             // Recepcja
-            case 1: {
+            case 0: {
                 this.state.card = true;
                 break;
             }
             // Magazyn
-            case 2: {
+            case 1: {
                 this.state.fuse = true;
                 break;
             }
             // Serwerownia
-            case 3: {
+            case 2: {
                 this.state.power = true;
                 break;
             }
             // Wyjscie
-            case 4: {
+            case 3: {
                 this.state.gameState = "win";
                 break;
             }
         }
+
         this.spendEnergy();
     }
 

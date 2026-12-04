@@ -6,10 +6,10 @@ export function renderRooms(rooms: Room[], roomsContainer: HTMLDivElement) {
         return;
     }
 
-    rooms.forEach(room => {
+    rooms.forEach((room, i) => {
         const newRoom: HTMLDivElement = document.createElement("div");
         newRoom.classList.add("room");
-        newRoom.id = `room${room.id}`;
+        newRoom.id = `room${i}`;
         newRoom.textContent = room.name;
         roomsContainer.appendChild(newRoom);
     });
@@ -31,7 +31,7 @@ export function updateInfo(state: State, rooms: Room[]): void {
     });
 
     // action button update
-    actionBtn.textContent = rooms[state.room - 1].help;
+    actionBtn.textContent = rooms[state.room].help;
 
     // feedback    
     finishLabel.textContent = "";
@@ -53,7 +53,7 @@ export function updateInfo(state: State, rooms: Room[]): void {
 export function actionVerification(state: State):void {
     switch(state.room) {
         // Recepcja
-        case 1: {
+        case 0: {
             if (state.card)
                 actionBtn.disabled = true;
             else
@@ -61,7 +61,7 @@ export function actionVerification(state: State):void {
             break;
         }
         // Magazyn
-        case 2: {
+        case 1: {
             if (!state.card || state.fuse)
                 actionBtn.disabled = true;
             else
@@ -69,7 +69,7 @@ export function actionVerification(state: State):void {
             break;
         }
         // Serwerownia
-        case 3: {
+        case 2: {
             if (!state.fuse || state.power)
                 actionBtn.disabled = true;
             else
@@ -77,7 +77,7 @@ export function actionVerification(state: State):void {
             break;
         }
         // Wyjscie
-        case 4: {
+        case 3: {
             if (!state.power)
                 actionBtn.disabled = true;
             else
