@@ -5,7 +5,6 @@ import { roomsContainer, leftBtn, rightBtn, actionBtn } from "./dom.ts";
 export type Direction = "left" | "right";
 
 export class Game {
-    private rooms!: Room[];
     private state!: State;
 
     constructor() {

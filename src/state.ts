@@ -24,7 +24,6 @@ export function defaultState(): State {
         fuse: false,
         power: false,
         gameState: "playing",
-        items: [],
     }
 }
 

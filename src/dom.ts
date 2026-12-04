@@ -1,17 +1,24 @@
-export const roomsContainer = document.querySelector(".roomsContainer") as HTMLDivElement;
+function getElement<T extends HTMLElement>(selector: string): T {
+    const element = document.querySelector<T>(selector);
+    if (!element)
+        throw new Error(`${selector} not found`);
+    return element;
+}
 
-export const leftBtn = document.getElementById("leftBtn") as HTMLButtonElement;
-export const rightBtn = document.getElementById("rightBtn") as HTMLButtonElement;
-export const actionBtn = document.getElementById("actionBtn") as HTMLButtonElement;
-export const restartBtn = document.getElementById("restartBtn") as HTMLButtonElement;
+export const roomsContainer = getElement<HTMLDivElement>(".roomsContainer");
 
-export const energyLabel = document.getElementById("energy") as HTMLSpanElement; 
-export const cardLabel = document.getElementById("card") as HTMLSpanElement;
-export const fuseLabel = document.getElementById("fuse") as HTMLSpanElement;
-export const powerLabel = document.getElementById("power") as HTMLSpanElement;
+export const leftBtn = getElement<HTMLButtonElement>("#leftBtn");
+export const rightBtn = getElement<HTMLButtonElement>("#rightBtn");
+export const actionBtn = getElement<HTMLButtonElement>("#actionBtn");
+export const restartBtn = getElement<HTMLButtonElement>("#restartBtn");
 
-export const finishLabel = document.getElementById("finish") as HTMLParagraphElement;
+export const energyLabel = getElement<HTMLSpanElement>("#energy"); 
+export const cardLabel = getElement<HTMLSpanElement>("#card");
+export const fuseLabel = getElement<HTMLSpanElement>("#fuse");
+export const powerLabel = getElement<HTMLSpanElement>("#power");
+
+export const finishLabel = getElement<HTMLParagraphElement>("#finish");;
 
 export function getRooms(): NodeListOf<HTMLDivElement> {
-    return document.querySelectorAll(".room");
+    return document.querySelectorAll<HTMLDivElement>(".room");
 }
