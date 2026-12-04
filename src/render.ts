@@ -1,15 +1,89 @@
-import { type Room } from "./state.ts";
+import { type Room, type State, MAX_ENERGY } from "./state.ts";
+import { energyLabel, cardLabel, fuseLabel, powerLabel, actionBtn, getRooms, finishLabel } from "./dom.ts";
 
-export function renderRooms(rooms: Room[], roomsContainer: HTMLDivElement | null) {
-    if (!roomsContainer)
+export function renderRooms(rooms: Room[], roomsContainer: HTMLDivElement) {
+    if (!roomsContainer) {
         return;
+    }
 
-    rooms.forEach(room => {
+    rooms.forEach((room, i) => {
         const newRoom: HTMLDivElement = document.createElement("div");
         newRoom.classList.add("room");
-        newRoom.id = `room${room.id}`;
+        newRoom.id = `room${i}`;
         newRoom.textContent = room.name;
-
         roomsContainer.appendChild(newRoom);
     });
+}
+
+export function updateInfo(state: State, rooms: Room[]): void {
+    // info update
+    energyLabel.textContent = `${state.energy}/${MAX_ENERGY}`;
+    cardLabel.textContent = state.card ? "✅" : "❌";
+    fuseLabel.textContent = state.fuse ? "✅" : "❌";
+    powerLabel.textContent = state.power ? "✅" : "❌";
+
+    // room update
+    getRooms().forEach(roomElement => {
+        roomElement.classList.remove("current");
+
+        if (roomElement.id == `room${state.room}`)
+            roomElement.classList.add("current");
+    });
+
+    // action button update
+    actionBtn.textContent = rooms[state.room].help;
+
+    // feedback    
+    finishLabel.textContent = "";
+    finishLabel.classList.remove("--fg-red");
+    finishLabel.classList.remove("--fg-green");
+
+    if (state.gameState != "playing") {
+        if (state.gameState == "defeat"){
+            finishLabel.classList.add("--fg-red");
+            finishLabel.textContent = "PRZEGRANA"
+        } 
+        else if (state.gameState == "win") {
+            finishLabel.classList.add("--fg-green");
+            finishLabel.textContent = "WYGRANA";
+        }    
+    }
+}
+
+export function actionVerification(state: State):void {
+    switch(state.room) {
+        // Recepcja
+        case 0: {
+            if (state.card)
+                actionBtn.disabled = true;
+            else
+                actionBtn.disabled = false;
+            break;
+        }
+        // Magazyn
+        case 1: {
+            if (!state.card || state.fuse)
+                actionBtn.disabled = true;
+            else
+                actionBtn.disabled = false;
+            break;
+        }
+        // Serwerownia
+        case 2: {
+            if (!state.fuse || state.power)
+                actionBtn.disabled = true;
+            else
+                actionBtn.disabled = false;
+            break;
+        }
+        // Wyjscie
+        case 3: {
+            if (!state.power)
+                actionBtn.disabled = true;
+            else
+                actionBtn.disabled = false;         
+            break;
+        }
+    
+    }
 }
